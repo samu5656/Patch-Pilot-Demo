@@ -1,0 +1,8 @@
+[patchpilot]
+llm_provider = "local"
+model_name = "qwen2.5-coder:7b"
+test_command = ""
+max_retries = 3
+sandbox_mode = "local"
+sandbox_image = "patchpilot-sandbox:latest"
+exclude_dirs = [".git", ".venv", "venv", "env", "__pycache__", "node_modules", "dist", "build", ".pytest_cache", ".patchpilot"]
