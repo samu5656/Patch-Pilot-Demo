@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 
-from fake_sdk import charge_card
+from fake_sdk import create_payment
 
 
 def process_order_payment(amount: float) -> bool:
     """Process an order payment in dollars using the payments SDK."""
-    return charge_card(amount)
+    result = create_payment(amount_cents=int(round(amount * 100)), currency="USD")
+    return result.get("status") == "ok"
