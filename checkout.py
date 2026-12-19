@@ -13,6 +13,6 @@ def calculate_order_total(subtotal: float, tax_rate: float = 0.1) -> float:
 def complete_checkout(order_total: float) -> str:
     """Run checkout payment and return a confirmation string."""
     payment_ok = process_order_payment(order_total)
-    if payment_ok is True:
+    if payment_ok.get("status") == "ok":
         return f"Order confirmed for ${order_total:.2f}"
     raise RuntimeError(f"Payment failed: unexpected response {payment_ok!r}")
